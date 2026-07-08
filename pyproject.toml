@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "typed-time-provider"
-version = "0.1.0"
+version = "0.2.0"
 description = "DI-friendly wall-clock and monotonic clock providers with typed time units."
 readme = "README.md"
 requires-python = ">=3.10"

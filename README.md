@@ -453,12 +453,23 @@ from typed_time_provider import (
     Milliseconds,
     MinutePrecisionFormattedTimestamp,
     Minutes,
+    MICROSECONDS_IN_SECOND,
+    MILLISECONDS_IN_SECOND,
     MonotonicClock,
     MonotonicClockInterface,
     NanosecondPrecisionFormattedTimestamp,
     Nanoseconds,
+    NANOSECONDS_IN_HOUR,
+    NANOSECONDS_IN_MICROSECOND,
+    NANOSECONDS_IN_MILLISECOND,
+    NANOSECONDS_IN_MINUTE,
+    NANOSECONDS_IN_SECOND,
     SecondPrecisionFormattedTimestamp,
     Seconds,
+    SECONDS_IN_HOUR,
+    SECONDS_IN_MINUTE,
+    SUPPORTED_TIME_UNIT_TYPES,
+    SupportedTimeUnitTypes,
     TimeFormatter,
     TimeFormatterInterface,
     TimePrecision,
@@ -471,6 +482,22 @@ from typed_time_provider import (
     TimeUnitValue,
     WallClock,
     WallClockInterface,
+)
+```
+
+Stable time unit conversion constants are also available from the root package:
+
+```python
+from typed_time_provider import (
+    MICROSECONDS_IN_SECOND,
+    MILLISECONDS_IN_SECOND,
+    NANOSECONDS_IN_HOUR,
+    NANOSECONDS_IN_MICROSECOND,
+    NANOSECONDS_IN_MILLISECOND,
+    NANOSECONDS_IN_MINUTE,
+    NANOSECONDS_IN_SECOND,
+    SECONDS_IN_HOUR,
+    SECONDS_IN_MINUTE,
 )
 ```
 

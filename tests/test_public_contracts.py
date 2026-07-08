@@ -38,12 +38,21 @@ def test_root_package_exports_public_contract() -> None:
         "Milliseconds",
         "MinutePrecisionFormattedTimestamp",
         "Minutes",
+        "MICROSECONDS_IN_SECOND",
+        "MILLISECONDS_IN_SECOND",
         "MonotonicClock",
         "MonotonicClockInterface",
         "NanosecondPrecisionFormattedTimestamp",
         "Nanoseconds",
+        "NANOSECONDS_IN_HOUR",
+        "NANOSECONDS_IN_MICROSECOND",
+        "NANOSECONDS_IN_MILLISECOND",
+        "NANOSECONDS_IN_MINUTE",
+        "NANOSECONDS_IN_SECOND",
         "SecondPrecisionFormattedTimestamp",
         "Seconds",
+        "SECONDS_IN_HOUR",
+        "SECONDS_IN_MINUTE",
         "SUPPORTED_TIME_UNIT_TYPES",
         "SupportedTimeUnitTypes",
         "TimeFormatter",
@@ -62,6 +71,24 @@ def test_root_package_exports_public_contract() -> None:
 
     for exported_name in exported_names:
         assert hasattr(typed_time_provider, exported_name)
+
+
+def test_root_package_exports_stable_time_unit_constants() -> None:
+    expected_constants: dict[str, int] = {
+        "SECONDS_IN_MINUTE": 60,
+        "SECONDS_IN_HOUR": 3_600,
+        "MILLISECONDS_IN_SECOND": 1_000,
+        "MICROSECONDS_IN_SECOND": 1_000_000,
+        "NANOSECONDS_IN_SECOND": 1_000_000_000,
+        "NANOSECONDS_IN_MICROSECOND": 1_000,
+        "NANOSECONDS_IN_MILLISECOND": 1_000_000,
+        "NANOSECONDS_IN_MINUTE": 60_000_000_000,
+        "NANOSECONDS_IN_HOUR": 3_600_000_000_000,
+    }
+
+    for constant_name, expected_value in expected_constants.items():
+        assert getattr(typed_time_provider, constant_name) == expected_value
+        assert constant_name in typed_time_provider.__all__
 
 
 def test_subpackages_export_expected_public_names() -> None:
